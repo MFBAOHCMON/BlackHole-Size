@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Black Holes</title>
+</head>
+
+<body>
+ <style>
+  body {
+   font-family: 'Courier New', monospace;
+   background: #111;
+   color: white;
+   padding: 20px;
+   max-width: 600px;
+   margin: auto;
+  }
+
+  input {
+   width: 100%;
+  }
+
+  #hole {
+   background: black;
+   border: 2px solid white;
+   border-radius: 50%;
+   margin: 20px auto;
+  }
+
+  .box {
+   border: 1px solid white;
+   padding: 15px;
+   margin-top: 20px;
+  }
+ </style>
+ <h1>BLACK HOLE SIZE!</h1>
+ <p>guess: if earth became a black hole, how big?</p>
+ <p>pick mass:</p>
+ <input type="range" id="mass" min="1" max="4" value="2">
+ <p id="label"></p>
+ <div id="hole"></div>
+ <p id="size"></p>
+
+ <div class="box">
+  <p>you have to squish something super tiny for it to become a black hole.</p>
+  <p>earth = marble size. sun = about 6km wide. you = smaller than an atom.</p>
+ </div>
+ <div class="credit">made by MFBAOHCMON :3</div>
+
+ <script>
+  const things = [
+   { name: 'You', size: 'smaller than an atom', px: 4 },
+   { name: 'Earth', size: '1.7 cm - a marble', px: 30 },
+   { name: 'Sun', size: '6 km wide', px: 120 },
+   { name: 'Big star x10 sun', size: '60 km wide', px: 220 }
+  ]
+
+  function draw() {
+   const t = things[document.getElementById('mass').value - 1]
+   document.getElementById('label').textContent = t.name
+   document.getElementById('size').textContent = 'black hole size: ' + t.size
+   const hole = document.getElementById('hole')
+   hole.style.width = t.px + 'px'
+   hole.style.height = t.px + 'px'
+  }
+
+  document.getElementById('mass').addEventListener('input', draw)
+  draw()
+ </script>
+
+</html>
